@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore NexCart's comprehensive catalog of smart electronics, stylish apparel, gaming gear, and modern lifestyle items.">
+  <title>All Products - NexCart</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Core Stylesheets -->
+  <link rel="stylesheet" href="Css/style.css">
+  <link rel="stylesheet" href="Css/components.css">
+  <link rel="stylesheet" href="Css/navbar.css">
+  <link rel="stylesheet" href="Css/pages.css">
+  <link rel="stylesheet" href="Css/responsive.css">
+</head>
+<body>
+
+  <!-- Shared Header Navbar -->
+  <header class="site-header"></header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+      
+      <!-- Breadcrumb & Top Header -->
+      <div style="margin-bottom: 2rem;">
+        <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">
+          <a href="index.html" class="nav-link" style="display: inline;">Home</a> / <span>Products</span>
+        </div>
+        <div class="section-header" style="margin-bottom: 1rem;">
+          <div>
+            <h1 id="catalog-page-title" style="font-size: 2rem;">Browse All Products</h1>
+            <p class="section-subtitle">Discover premium items with guaranteed authentic quality & fast delivery</p>
+          </div>
+          <div style="display: flex; align-items: center; gap: 1rem;">
+            <span id="catalog-results-count" class="badge badge-secondary" style="font-size: 0.85rem; padding: 0.4rem 0.8rem;">Loading...</span>
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+              <label for="catalog-sort-select" style="font-size: 0.875rem; font-weight: 600; color: var(--text-muted);">Sort By:</label>
+              <select id="catalog-sort-select" class="form-select" style="width: auto; padding: 0.45rem 1rem; font-size: 0.875rem;">
+                <option value="featured">Featured / Popular</option>
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="best-selling">Best Selling</option>
+                <option value="highest-rated">Highest Rated</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Category Filter Bar -->
+        <div style="display: flex; gap: 0.6rem; overflow-x: auto; padding-bottom: 0.5rem;">
+          <button class="btn btn-primary btn-sm cat-filter-btn" data-cat="All">All Categories</button>
+          <button class="btn btn-outline btn-sm cat-filter-btn" data-cat="Electronics">Electronics</button>
+          <button class="btn btn-outline btn-sm cat-filter-btn" data-cat="Gaming">Gaming</button>
+          <button class="btn btn-outline btn-sm cat-filter-btn" data-cat="Fashion">Fashion</button>
+          <button class="btn btn-outline btn-sm cat-filter-btn" data-cat="Home & Living">Home & Living</button>
+          <button class="btn btn-outline btn-sm cat-filter-btn" data-cat="Sports">Sports</button>
+          <button class="btn btn-outline btn-sm cat-filter-btn" data-cat="Beauty">Beauty</button>
+        </div>
+      </div>
+
+      <!-- Catalog Layout Grid (Sidebar Filters + Products Grid) -->
+      <div class="catalog-layout">
+        
+        <!-- Filter Sidebar -->
+        <aside class="filter-sidebar">
+          <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 1.25rem;">Filter Selection</h3>
+
+          <!-- Price Range Filter -->
+          <div class="filter-section">
+            <div class="filter-title">
+              <span>Price Range</span>
+              <span id="price-range-display" style="font-size: 0.8rem; color: var(--primary); font-weight: 700;">$0 - $2000</span>
+            </div>
+            <input type="range" id="price-range-slider" min="0" max="2000" step="25" value="2000" style="width: 100%; accent-color: var(--primary);" />
+          </div>
+
+          <!-- Brand Filter -->
+          <div class="filter-section">
+            <div class="filter-title">Brand</div>
+            <div id="brand-filters-list" class="filter-options-list" style="max-height: 160px; overflow-y: auto;">
+              <!-- Populated by products.js -->
+            </div>
+          </div>
+
+          <!-- Availability Filter -->
+          <div class="filter-section">
+            <div class="filter-title">Availability</div>
+            <div class="filter-options-list">
+              <label class="filter-checkbox-label">
+                <input type="checkbox" id="in-stock-checkbox" style="accent-color: var(--primary);" />
+                <span>In Stock Only</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Customer Rating Filter -->
+          <div class="filter-section">
+            <div class="filter-title">Minimum Rating</div>
+            <div class="filter-options-list">
+              <label class="filter-checkbox-label">
+                <input type="radio" name="rating-filter" value="0" checked style="accent-color: var(--primary);" />
+                <span>All Ratings</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <input type="radio" name="rating-filter" value="4.8" style="accent-color: var(--primary);" />
+                <span style="color: var(--accent);">★★★★★</span> <span>4.8 & Above</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <input type="radio" name="rating-filter" value="4.5" style="accent-color: var(--primary);" />
+                <span style="color: var(--accent);">★★★★☆</span> <span>4.5 & Above</span>
+              </label>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Main Products Grid -->
+        <section>
+          <div id="catalog-products-grid" class="products-grid" style="grid-template-columns: repeat(3, 1fr);">
+            <!-- Populated dynamically by products.js -->
+          </div>
+        </section>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="site-footer"></footer>
+
+  <!-- Scripts -->
+  <script type="module" src="js/products.js"></script>
+</body>
+</html>

@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard Suite - NexCart</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Core Stylesheets -->
+  <link rel="stylesheet" href="Css/style.css">
+  <link rel="stylesheet" href="Css/components.css">
+  <link rel="stylesheet" href="Css/navbar.css">
+  <link rel="stylesheet" href="Css/admin.css">
+  <link rel="stylesheet" href="Css/responsive.css">
+</head>
+<body>
+
+  <!-- Shared Header -->
+  <header class="site-header"></header>
+
+  <!-- Top Action & Notification Bar -->
+  <div style="background: var(--bg-surface); border-bottom: 1px solid var(--border); padding: 0.75rem 2rem; display: flex; align-items: center; justify-content: space-between;">
+    <div style="display: flex; align-items: center; gap: 0.75rem;">
+      <span class="badge badge-primary" style="font-size: 0.8rem; padding: 0.35rem 0.75rem;">Firestore Live Database</span>
+      <span style="font-size: 0.85rem; color: var(--text-muted);">Real-Time Administration Suite</span>
+    </div>
+
+    <!-- Notification Bell Dropdown -->
+    <div style="position: relative;">
+      <button id="admin-notif-bell-btn" class="action-btn" title="Live Notifications" style="position: relative;">
+        <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+        <span id="notif-count-badge" class="action-badge" style="display: none;">0</span>
+      </button>
+      <div id="admin-notif-dropdown" class="user-dropdown-menu" style="width: 320px; right: 0;">
+        <div class="user-dropdown-header" style="display: flex; justify-content: space-between; align-items: center;">
+          <div style="font-weight: 700; font-size: 0.9rem;">Store Notifications</div>
+          <span class="badge badge-primary">Live</span>
+        </div>
+        <div id="notif-list-container" style="max-height: 280px; overflow-y: auto;">
+          <!-- Dynamically filled -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Main Layout -->
+  <div class="admin-layout">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="admin-sidebar">
+      <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.75rem; padding-left: 0.5rem;">
+        Control Center
+      </div>
+      <div class="admin-nav-item active" data-tab="overview">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        Overview Analytics
+      </div>
+      <div class="admin-nav-item" data-tab="products">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+        Products Catalog
+      </div>
+      <div class="admin-nav-item" data-tab="categories">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+        Categories
+      </div>
+      <div class="admin-nav-item" data-tab="orders">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+        Orders Management
+      </div>
+      <div class="admin-nav-item" data-tab="users">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        Users & Roles
+      </div>
+      <div class="admin-nav-item" data-tab="analytics">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg>
+        Revenue Analytics
+      </div>
+      <div class="admin-nav-item" data-tab="audit">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        Audit Logs
+      </div>
+    </aside>
+
+    <!-- Admin Main Body -->
+    <main class="admin-main">
+      
+      <!-- 6-Metric Statistics Cards Grid -->
+      <div class="admin-stats-grid" style="grid-template-columns: repeat(3, 1fr); margin-bottom: 2rem;">
+        <div class="stat-card">
+          <div class="stat-icon" style="background: var(--primary-light); color: var(--primary);">💰</div>
+          <div class="stat-info">
+            <div id="stat-total-revenue" class="stat-value">$0.00</div>
+            <div class="stat-label">Total Revenue</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background: var(--success-light); color: var(--success);">📦</div>
+          <div class="stat-info">
+            <div id="stat-total-orders" class="stat-value">0</div>
+            <div class="stat-label">Total Orders</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background: var(--accent-light); color: var(--accent);">⏳</div>
+          <div class="stat-info">
+            <div id="stat-pending-orders" class="stat-value">0</div>
+            <div class="stat-label">Pending Orders</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background: var(--secondary-light); color: var(--secondary);">✅</div>
+          <div class="stat-info">
+            <div id="stat-delivered-orders" class="stat-value">0</div>
+            <div class="stat-label">Delivered Orders</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background: #EDE9FE; color: #8B5CF6;">🛍️</div>
+          <div class="stat-info">
+            <div id="stat-total-products" class="stat-value">0</div>
+            <div class="stat-label">Total Products</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background: #FEE2E2; color: #EF4444;">👥</div>
+          <div class="stat-info">
+            <div id="stat-total-users" class="stat-value">0</div>
+            <div class="stat-label">Total Users</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 1: Overview Panel -->
+      <div id="tab-overview" class="admin-tab-panel">
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h2 class="admin-card-title">Recent Order Activity</h2>
+            <span class="badge badge-success">Firestore Live</span>
+          </div>
+          <p style="padding: 1rem 1.5rem; color: var(--text-muted); font-size: 0.875rem;">
+            Real-time orders stream directly from Firestore. Update fulfillment milestones in the <strong>Orders Management</strong> tab.
+          </p>
+        </div>
+      </div>
+
+      <!-- Tab 2: Product Management -->
+      <div id="tab-products" class="admin-tab-panel hidden">
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h2 class="admin-card-title">Products Inventory Management</h2>
+            <button id="open-add-product-btn" class="btn btn-primary btn-sm">
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+              Add New Product
+            </button>
+          </div>
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Preview</th>
+                  <th>Product & SKU</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Stock Status</th>
+                  <th>Featured</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-products-tbody">
+                <!-- Dynamically filled -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Categories -->
+      <div id="tab-categories" class="admin-tab-panel hidden">
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h2 class="admin-card-title">Categories Management</h2>
+            <button id="open-add-category-btn" class="btn btn-primary btn-sm">
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+              Add New Category
+            </button>
+          </div>
+          <div id="admin-categories-container" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; padding: 1.5rem;">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 4: Order Management (With Search & Status Filter) -->
+      <div id="tab-orders" class="admin-tab-panel hidden">
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h2 class="admin-card-title">Orders Management</h2>
+            
+            <!-- Search & Filter Controls -->
+            <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
+              <input type="text" id="order-search-input" class="form-control" placeholder="Search by Order ID, Name, Email..." style="width: 240px; padding: 0.4rem 0.75rem; font-size: 0.85rem;" />
+              <select id="order-status-filter" class="form-select" style="width: auto; padding: 0.4rem 0.75rem; font-size: 0.85rem;">
+                <option value="All">All Statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="Processing">Processing</option>
+                <option value="Shipped">Shipped</option>
+                <option value="Delivered">Delivered</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Products</th>
+                  <th>Total</th>
+                  <th>Status Selector</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody id="admin-orders-tbody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 5: Users -->
+      <div id="tab-users" class="admin-tab-panel hidden">
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h2 class="admin-card-title">Registered Users & Permissions</h2>
+          </div>
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Role Assignment</th>
+                  <th>Account Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-users-tbody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 6: Revenue Analytics Charts -->
+      <div id="tab-analytics" class="admin-tab-panel hidden">
+        <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+          
+          <div class="admin-card" style="margin-bottom: 0;">
+            <div class="admin-card-header">
+              <h2 class="admin-card-title">Sales Revenue Performance</h2>
+              <span class="badge badge-primary">7-Day Trends</span>
+            </div>
+            <div style="padding: 1.5rem;">
+              <div id="revenue-chart-canvas"></div>
+            </div>
+          </div>
+
+          <div class="admin-card" style="margin-bottom: 0;">
+            <div class="admin-card-header">
+              <h2 class="admin-card-title">Category Distribution</h2>
+            </div>
+            <div style="padding: 1.5rem;">
+              <div id="category-chart-canvas"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Tab 7: Audit Logs -->
+      <div id="tab-audit" class="admin-tab-panel hidden">
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h2 class="admin-card-title">Administrative Audit Logs</h2>
+            <span class="badge badge-secondary">Security Trail</span>
+          </div>
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Action</th>
+                  <th>Details</th>
+                  <th>Admin Actor</th>
+                  <th>Timestamp</th>
+                </tr>
+              </thead>
+              <tbody id="admin-audit-tbody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Product Modal (Add/Edit) -->
+  <div id="product-modal" class="modal-overlay">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 id="modal-title" style="font-size: 1.15rem;">Add Product</h3>
+        <button id="close-product-modal-btn" class="btn-icon btn-sm">&times;</button>
+      </div>
+      <form id="product-modal-form">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">Product Name *</label>
+            <input type="text" id="modal-prod-name" class="form-control" required />
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label">Category *</label>
+              <select id="modal-prod-category" class="form-select" required>
+                <option value="Electronics">Electronics</option>
+                <option value="Gaming">Gaming</option>
+                <option value="Fashion">Fashion</option>
+                <option value="Home & Living">Home & Living</option>
+                <option value="Sports">Sports</option>
+                <option value="Beauty">Beauty</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Brand</label>
+              <input type="text" id="modal-prod-brand" class="form-control" placeholder="e.g. Sony, Apple" />
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label">SKU</label>
+              <input type="text" id="modal-prod-sku" class="form-control" placeholder="SKU-100" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Price ($) *</label>
+              <input type="number" step="0.01" id="modal-prod-price" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Discount ($)</label>
+              <input type="number" step="0.01" id="modal-prod-discount" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Stock Qty *</label>
+              <input type="number" id="modal-prod-stock" class="form-control" value="50" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Upload Image to Firebase Storage</label>
+            <input type="file" id="modal-prod-file" class="form-control" accept="image/*" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Or Image URL</label>
+            <input type="text" id="modal-prod-images" class="form-control" placeholder="https://images.unsplash.com/..." />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Description</label>
+            <textarea id="modal-prod-desc" class="form-control" rows="3"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+              <input type="checkbox" id="modal-prod-featured" style="accent-color: var(--primary);" />
+              <span style="font-weight: 600; font-size: 0.9rem;">Mark as Featured</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="cancel-product-modal-btn" class="btn btn-outline btn-sm">Cancel</button>
+          <button type="submit" id="modal-submit-btn" class="btn btn-primary btn-sm">Save Product to Firestore</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Category Modal (Add/Edit) -->
+  <div id="category-modal" class="modal-overlay">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 id="category-modal-title" style="font-size: 1.15rem;">Add Category</h3>
+        <button id="close-category-modal-btn" class="btn-icon btn-sm">&times;</button>
+      </div>
+      <form id="category-modal-form">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">Category Name *</label>
+            <input type="text" id="modal-cat-name" class="form-control" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Category Image (Firebase Storage)</label>
+            <input type="file" id="modal-cat-file" class="form-control" accept="image/*" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Or Image URL</label>
+            <input type="text" id="modal-cat-image-url" class="form-control" placeholder="https://images.unsplash.com/..." />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Description</label>
+            <textarea id="modal-cat-desc" class="form-control" rows="2"></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="cancel-category-modal-btn" class="btn btn-outline btn-sm">Cancel</button>
+          <button type="submit" id="category-modal-submit-btn" class="btn btn-primary btn-sm">Save Category</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

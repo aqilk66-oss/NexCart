@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 - Page Not Found - NexCart</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Core Stylesheets -->
+  <link rel="stylesheet" href="Css/style.css">
+  <link rel="stylesheet" href="Css/components.css">
+  <link rel="stylesheet" href="Css/navbar.css">
+  <link rel="stylesheet" href="Css/pages.css">
+</head>
+<body>
+
+  <!-- Shared Header -->
+  <header class="site-header"></header>
+
+  <!-- Main Content -->
+  <main class="main-content" style="display: flex; align-items: center; justify-content: center; min-height: calc(100vh - 220px);">
+    <div class="container text-center" style="max-width: 520px; padding: 2rem;">
+      <div style="font-size: 5rem; font-weight: 800; font-family: var(--font-heading); color: var(--primary); line-height: 1;">404</div>
+      <h1 style="font-size: 1.75rem; margin-top: 0.5rem; margin-bottom: 0.75rem;">Page Not Found</h1>
+      <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 2rem;">
+        The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.
+      </p>
+      <div style="display: flex; gap: 1rem; justify-content: center;">
+        <a href="index.html" class="btn btn-primary">Return to Home</a>
+        <a href="products.html" class="btn btn-outline">Explore Products</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="site-footer"></footer>
+
+  <script type="module">
+    import { renderSharedNavbar, renderSharedFooter } from "./js/navbar.js";
+    document.addEventListener("DOMContentLoaded", () => {
+      renderSharedNavbar();
+      renderSharedFooter();
+    });
+  </script>
+</body>
+</html>

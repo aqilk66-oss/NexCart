@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Dashboard - NexCart</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Core Stylesheets -->
+  <link rel="stylesheet" href="Css/style.css">
+  <link rel="stylesheet" href="Css/components.css">
+  <link rel="stylesheet" href="Css/navbar.css">
+  <link rel="stylesheet" href="Css/pages.css">
+  <link rel="stylesheet" href="Css/admin.css">
+  <link rel="stylesheet" href="Css/responsive.css">
+</head>
+<body>
+
+  <!-- Shared Header -->
+  <header class="site-header"></header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+      
+      <!-- Top Profile Overview Card -->
+      <div class="card" style="margin-bottom: 2rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; background: linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-surface-secondary) 100%);">
+        <div style="display: flex; align-items: center; gap: 1.25rem;">
+          <div style="position: relative;">
+            <img id="dash-user-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&q=80" style="width: 76px; height: 76px; border-radius: 50%; object-fit: cover; border: 3px solid var(--primary);" alt="User Profile Avatar" />
+            <label for="dash-avatar-input" style="position: absolute; bottom: -2px; right: -2px; background: var(--primary); color: white; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 0.75rem; border: 2px solid var(--bg-surface);" title="Upload photo to Firebase Storage">
+              📷
+            </label>
+            <input type="file" id="dash-avatar-input" accept="image/*" style="display: none;" />
+          </div>
+          <div>
+            <h1 id="dash-user-name" style="font-size: 1.5rem; margin-bottom: 0.2rem;">Loading Account...</h1>
+            <div id="dash-user-email" style="font-size: 0.875rem; color: var(--text-muted);">user@example.com</div>
+            <div style="margin-top: 0.35rem;">
+              <span id="dash-user-role" class="badge badge-primary">user</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 0.75rem;">
+          <a href="wishlist.html" class="btn btn-outline btn-sm">Saved Wishlist</a>
+          <button id="dash-logout-btn" class="btn btn-ghost btn-sm text-danger">Sign Out</button>
+        </div>
+      </div>
+
+      <!-- Dashboard Tabs Grid -->
+      <div style="display: grid; grid-template-columns: 1fr 340px; gap: 2rem; align-items: flex-start;">
+        
+        <!-- Left: Order History -->
+        <div>
+          <div class="section-header" style="margin-bottom: 1rem;">
+            <div>
+              <h2 style="font-size: 1.35rem;">Order History & Tracking</h2>
+              <p class="section-subtitle">Real-time status updates synced with Firestore</p>
+            </div>
+          </div>
+          <div id="dash-orders-container">
+            <!-- Dynamically populated by dashboard.js -->
+          </div>
+        </div>
+
+        <!-- Right: Profile Settings -->
+        <div>
+          <div class="card">
+            <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 1.25rem;">Account Details</h3>
+            <form id="profile-form">
+              <div class="form-group">
+                <label class="form-label" for="prof-name">Full Name</label>
+                <input type="text" id="prof-name" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="prof-phone">Phone Number</label>
+                <input type="tel" id="prof-phone" class="form-control" placeholder="+1 (555) 000-0000" />
+              </div>
+              <button type="submit" id="save-profile-btn" class="btn btn-primary btn-full btn-sm">Save Changes</button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="site-footer"></footer>
+
+  <!-- Scripts -->
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

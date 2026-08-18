@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View comprehensive product specs, customer reviews, photo gallery, and secure ordering on NexCart.">
+  <title>Product Details - NexCart</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Core Stylesheets -->
+  <link rel="stylesheet" href="Css/style.css">
+  <link rel="stylesheet" href="Css/components.css">
+  <link rel="stylesheet" href="Css/navbar.css">
+  <link rel="stylesheet" href="Css/pages.css">
+  <link rel="stylesheet" href="Css/responsive.css">
+</head>
+<body>
+
+  <!-- Shared Header Navbar -->
+  <header class="site-header"></header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+      
+      <!-- Breadcrumb -->
+      <div style="margin-bottom: 2rem; font-size: 0.85rem; color: var(--text-muted);">
+        <a href="index.html" class="nav-link" style="display: inline;">Home</a> / 
+        <a href="products.html" class="nav-link" style="display: inline;">Products</a> / 
+        <span>Details</span>
+      </div>
+
+      <!-- Main Product Details Split Grid -->
+      <div id="product-details-container" class="product-details-grid">
+        <!-- Dynamically rendered via product-details.js -->
+        <div class="card" style="height: 450px; display: flex; align-items: center; justify-content: center;">
+          <div class="skeleton" style="width: 80%; height: 80%;"></div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 1rem;">
+          <div class="skeleton" style="height: 30px; width: 40%;"></div>
+          <div class="skeleton" style="height: 48px; width: 80%;"></div>
+          <div class="skeleton" style="height: 24px; width: 60%;"></div>
+          <div class="skeleton" style="height: 120px; width: 100%;"></div>
+        </div>
+      </div>
+
+      <!-- Product Reviews & Ratings Section -->
+      <section class="section" style="border-top: 1px solid var(--border); padding-top: 3rem; margin-top: 2rem;">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Customer Reviews & Ratings</h2>
+            <p class="section-subtitle">Real feedback from verified purchasers</p>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 2.5rem; align-items: flex-start;">
+          <!-- Reviews List -->
+          <div>
+            <div id="product-reviews-list">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <!-- Write Review Box -->
+          <div class="card">
+            <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 1rem;">Write a Review</h3>
+            <div id="product-review-form-box">
+              <!-- Dynamically populated based on auth status -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Related Products Section -->
+      <section id="related-products-section" class="section" style="border-top: 1px solid var(--border); padding-top: 3.5rem;">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Similar Items You May Like</h2>
+            <p class="section-subtitle">Customers who viewed this item also considered</p>
+          </div>
+        </div>
+        <div id="related-products-grid" class="products-grid">
+          <!-- Populated by product-details.js -->
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="site-footer"></footer>
+
+  <!-- Scripts -->
+  <script type="module" src="js/product-details.js"></script>
+</body>
+</html>

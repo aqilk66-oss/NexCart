@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frequently Asked Questions - NexCart</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Core Stylesheets -->
+  <link rel="stylesheet" href="Css/style.css">
+  <link rel="stylesheet" href="Css/components.css">
+  <link rel="stylesheet" href="Css/navbar.css">
+  <link rel="stylesheet" href="Css/pages.css">
+  <link rel="stylesheet" href="Css/responsive.css">
+</head>
+<body>
+
+  <!-- Shared Header -->
+  <header class="site-header"></header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container" style="max-width: 860px;">
+      
+      <!-- Top Title & Search -->
+      <div class="text-center" style="padding: 2.5rem 0 1.5rem;">
+        <span class="badge badge-primary" style="margin-bottom: 0.5rem;">Help Center</span>
+        <h1 style="font-size: 2.25rem; margin-bottom: 0.5rem;">Frequently Asked Questions</h1>
+        <p style="color: var(--text-muted); font-size: 1rem; margin-bottom: 1.5rem;">Find instant answers to shipping, warranties, returns, and ordering.</p>
+        
+        <input 
+          type="text" 
+          id="faq-search-input" 
+          class="form-control" 
+          placeholder="Search questions (e.g. shipping, returns, warranty, coupon)..." 
+          style="max-width: 480px; margin: 0 auto;"
+        />
+      </div>
+
+      <!-- FAQ Accordion Container -->
+      <div id="faq-accordion-list" style="display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem;">
+        
+        <div class="card faq-item">
+          <h3 class="faq-question" style="font-size: 1.05rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+            <span>How fast is NexCart Express Shipping?</span>
+            <span style="font-size: 1.2rem; color: var(--primary);">+</span>
+          </h3>
+          <div class="faq-answer" style="margin-top: 0.75rem; font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">
+            We process orders within 24 hours. Orders shipped with Express Global Delivery arrive in 2 to 4 business days. Free shipping applies to all orders over $100 or when using promo code <code>FREESHIP</code>.
+          </div>
+        </div>
+
+        <div class="card faq-item">
+          <h3 class="faq-question" style="font-size: 1.05rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+            <span>What is your 30-Day Money-Back Guarantee?</span>
+            <span style="font-size: 1.2rem; color: var(--primary);">+</span>
+          </h3>
+          <div class="faq-answer" style="margin-top: 0.75rem; font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">
+            If you are not 100% satisfied with your purchase, you can return items in their original condition within 30 days for a full refund or exchange. Return shipping labels are provided free of charge.
+          </div>
+        </div>
+
+        <div class="card faq-item">
+          <h3 class="faq-question" style="font-size: 1.05rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+            <span>How do I track my order status in real time?</span>
+            <span style="font-size: 1.2rem; color: var(--primary);">+</span>
+          </h3>
+          <div class="faq-answer" style="margin-top: 0.75rem; font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">
+            You can view live updates on your order in your <strong>Customer Dashboard</strong>. We also send automated email notifications whenever your order moves between Pending, Processing, Shipped, and Delivered milestones.
+          </div>
+        </div>
+
+        <div class="card faq-item">
+          <h3 class="faq-question" style="font-size: 1.05rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+            <span>How can I redeem promotional discount coupons?</span>
+            <span style="font-size: 1.2rem; color: var(--primary);">+</span>
+          </h3>
+          <div class="faq-answer" style="margin-top: 0.75rem; font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">
+            Enter coupon codes such as <code>NEXCART10</code> (10% off) or <code>WELCOME20</code> (20% off) into the promo box on the Shopping Cart page before proceeding to checkout.
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="site-footer"></footer>
+
+  <script type="module">
+    import { renderSharedNavbar, renderSharedFooter } from "./js/navbar.js";
+    document.addEventListener("DOMContentLoaded", () => {
+      renderSharedNavbar();
+      renderSharedFooter();
+
+      // Accordion click toggle
+      document.querySelectorAll(".faq-question").forEach(q => {
+        q.addEventListener("click", () => {
+          const answer = q.nextElementSibling;
+          const icon = q.querySelector("span:last-child");
+          if (answer.style.display === "none") {
+            answer.style.display = "block";
+            icon.textContent = "−";
+          } else {
+            answer.style.display = "none";
+            icon.textContent = "+";
+          }
+        });
+      });
+
+      // Search Filter
+      const searchInput = document.getElementById("faq-search-input");
+      if (searchInput) {
+        searchInput.addEventListener("input", (e) => {
+          const query = e.target.value.toLowerCase().trim();
+          document.querySelectorAll(".faq-item").forEach(item => {
+            const text = item.textContent.toLowerCase();
+            item.style.display = text.includes(query) ? "block" : "none";
+          });
+        });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Complete your secure purchase on NexCart with multiple payment options and instant confirmation.">
+  <title>Checkout - NexCart</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Core Stylesheets -->
+  <link rel="stylesheet" href="Css/style.css">
+  <link rel="stylesheet" href="Css/components.css">
+  <link rel="stylesheet" href="Css/navbar.css">
+  <link rel="stylesheet" href="Css/pages.css">
+  <link rel="stylesheet" href="Css/responsive.css">
+</head>
+<body>
+
+  <!-- Shared Header Navbar -->
+  <header class="site-header"></header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+      
+      <!-- Breadcrumb -->
+      <div style="margin-bottom: 2rem;">
+        <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">
+          <a href="index.html" class="nav-link" style="display: inline;">Home</a> / 
+          <a href="cart.html" class="nav-link" style="display: inline;">Cart</a> / 
+          <span>Checkout</span>
+        </div>
+        <h1 style="font-size: 2rem;">Secure Checkout</h1>
+      </div>
+
+      <!-- Checkout Split Form Layout -->
+      <div class="checkout-layout">
+        
+        <!-- Left: Customer Info & Shipping & Payment Forms -->
+        <div>
+          <form id="checkout-form">
+            
+            <!-- Step 1: Customer Contact -->
+            <div class="card" style="margin-bottom: 1.5rem;">
+              <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.5rem;">
+                <span style="width: 26px; height: 26px; border-radius: 50%; background: var(--primary-light); color: var(--primary); display: inline-flex; align-items: center; justify-content: center; font-size: 0.85rem;">1</span>
+                Contact Information
+              </h3>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div class="form-group">
+                  <label class="form-label" for="cust-name">Full Name *</label>
+                  <input type="text" id="cust-name" class="form-control" placeholder="e.g. Alex Morgan" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="cust-email">Email Address *</label>
+                  <input type="email" id="cust-email" class="form-control" placeholder="alex@example.com" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cust-phone">Phone Number *</label>
+                <input type="tel" id="cust-phone" class="form-control" placeholder="+1 (555) 019-2834" required />
+              </div>
+            </div>
+
+            <!-- Step 2: Delivery Address -->
+            <div class="card" style="margin-bottom: 1.5rem;">
+              <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.5rem;">
+                <span style="width: 26px; height: 26px; border-radius: 50%; background: var(--primary-light); color: var(--primary); display: inline-flex; align-items: center; justify-content: center; font-size: 0.85rem;">2</span>
+                Shipping Address
+              </h3>
+              <div class="form-group">
+                <label class="form-label" for="cust-street">Street Address *</label>
+                <input type="text" id="cust-street" class="form-control" placeholder="124 Market Street, Suite 400" required />
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div class="form-group">
+                  <label class="form-label" for="cust-city">City *</label>
+                  <input type="text" id="cust-city" class="form-control" placeholder="San Francisco" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="cust-state">State / Province *</label>
+                  <input type="text" id="cust-state" class="form-control" placeholder="California" required />
+                </div>
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div class="form-group">
+                  <label class="form-label" for="cust-zip">Postal / ZIP Code *</label>
+                  <input type="text" id="cust-zip" class="form-control" placeholder="94103" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="cust-country">Country *</label>
+                  <select id="cust-country" class="form-select" required>
+                    <option value="United States">United States</option>
+                    <option value="United Kingdom">United Kingdom</option>
+                    <option value="Canada">Canada</option>
+                    <option value="Australia">Australia</option>
+                    <option value="Germany">Germany</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3: Payment Method -->
+            <div class="card" style="margin-bottom: 2rem;">
+              <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.5rem;">
+                <span style="width: 26px; height: 26px; border-radius: 50%; background: var(--primary-light); color: var(--primary); display: inline-flex; align-items: center; justify-content: center; font-size: 0.85rem;">3</span>
+                Payment Options
+              </h3>
+
+              <div style="display: flex; flex-direction: column; gap: 0.85rem; margin-bottom: 1.5rem;">
+                <label style="display: flex; align-items: center; gap: 0.75rem; padding: 1rem; border: 1px solid var(--primary); border-radius: var(--radius-md); background: var(--primary-light); cursor: pointer;">
+                  <input type="radio" name="payment-method" value="Credit Card" checked style="accent-color: var(--primary);" />
+                  <div style="flex: 1;">
+                    <div style="font-weight: 700; font-size: 0.95rem;">Credit / Debit Card</div>
+                    <div style="font-size: 0.75rem; color: var(--text-muted);">Visa, MasterCard, Amex (256-Bit SSL Encrypted)</div>
+                  </div>
+                  <span style="font-size: 1.2rem;">💳</span>
+                </label>
+
+                <label style="display: flex; align-items: center; gap: 0.75rem; padding: 1rem; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--bg-surface); cursor: pointer;">
+                  <input type="radio" name="payment-method" value="Cash on Delivery" style="accent-color: var(--primary);" />
+                  <div style="flex: 1;">
+                    <div style="font-weight: 700; font-size: 0.95rem;">Cash on Delivery (COD)</div>
+                    <div style="font-size: 0.75rem; color: var(--text-muted);">Pay in cash when your package is delivered to your door</div>
+                  </div>
+                  <span style="font-size: 1.2rem;">💵</span>
+                </label>
+              </div>
+
+              <!-- Dummy Card fields -->
+              <div id="card-fields-box" style="display: flex; flex-direction: column; gap: 1rem;">
+                <div class="form-group">
+                  <label class="form-label">Card Number</label>
+                  <input type="text" class="form-control" placeholder="•••• •••• •••• 4242" value="4242 •••• •••• 4242" />
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                  <div class="form-group">
+                    <label class="form-label">Expiry Date</label>
+                    <input type="text" class="form-control" placeholder="MM/YY" value="12/28" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">CVC / CVV</label>
+                    <input type="password" class="form-control" placeholder="•••" value="888" maxlength="4" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" id="place-order-btn" class="btn btn-primary btn-full btn-lg">
+              Confirm & Place Order
+              <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            </button>
+          </form>
+        </div>
+
+        <!-- Right: Order Review Column -->
+        <div id="checkout-order-summary">
+          <!-- Dynamically populated by checkout.js -->
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="site-footer"></footer>
+
+  <!-- Scripts -->
+  <script type="module" src="js/checkout.js"></script>
+</body>
+</html>

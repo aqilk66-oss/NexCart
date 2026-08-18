@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 48" fill="none" class="nexcart-logo-svg">
+  <defs>
+    <linearGradient id="logo-brand-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#0EA5E9" />
+    </linearGradient>
+    <linearGradient id="logo-accent-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F59E0B" />
+      <stop offset="100%" stop-color="#F97316" />
+    </linearGradient>
+  </defs>
+  <!-- Icon Symbol -->
+  <rect x="2" y="6" width="36" height="36" rx="9" fill="url(#logo-brand-grad)" />
+  <path d="M12 14V12C12 8.68629 14.6863 6 18 6C21.3137 6 24 8.68629 24 12V14" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.95"/>
+  <path d="M12 32V18L22 32V18" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="28" cy="20" r="2.5" fill="url(#logo-accent-grad)" />
+  
+  <!-- Logotype Typography -->
+  <text x="48" y="32" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="24" font-weight="800" letter-spacing="-0.03em" fill="currentColor">Nex<tspan fill="#2563EB">Cart</tspan></text>
+  <circle cx="147" cy="18" r="3" fill="#F59E0B" />
+</svg>

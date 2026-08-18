@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <linearGradient id="nexcart-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#0EA5E9" />
+    </linearGradient>
+    <linearGradient id="accent-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F59E0B" />
+      <stop offset="100%" stop-color="#F97316" />
+    </linearGradient>
+  </defs>
+  <!-- Modern Geometric Rounded Bag / Cart Badge -->
+  <rect x="4" y="6" width="40" height="36" rx="10" fill="url(#nexcart-grad)" />
+  <!-- Cart Handle Line -->
+  <path d="M16 16V13C16 8.58172 19.5817 5 24 5C28.4183 5 32 8.58172 32 13V16" stroke="white" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.9"/>
+  <!-- Modern Geometric "N" Fast-Commerce Mark -->
+  <path d="M16 34V20L26 34V20" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Lightning Speed Accent Dot -->
+  <circle cx="32" cy="22" r="3" fill="url(#accent-grad)" />
+</svg>

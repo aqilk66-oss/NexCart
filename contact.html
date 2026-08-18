@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Support - NexCart</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Core Stylesheets -->
+  <link rel="stylesheet" href="Css/style.css">
+  <link rel="stylesheet" href="Css/components.css">
+  <link rel="stylesheet" href="Css/navbar.css">
+  <link rel="stylesheet" href="Css/pages.css">
+  <link rel="stylesheet" href="Css/responsive.css">
+</head>
+<body>
+
+  <!-- Shared Header -->
+  <header class="site-header"></header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container" style="max-width: 960px;">
+      
+      <div class="text-center" style="padding: 2.5rem 0 1.5rem;">
+        <span class="badge badge-primary" style="margin-bottom: 0.5rem;">24/7 Dedicated Support</span>
+        <h1 style="font-size: 2.25rem;">How Can We Help You?</h1>
+        <p style="color: var(--text-muted); font-size: 1rem;">Have questions about an order, tracking, or warranties? Reach out below.</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 2rem; margin-top: 2rem;">
+        
+        <!-- Contact Info -->
+        <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+          <div class="card">
+            <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">📍 Headquarters</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">
+              NexCart Global Commerce Inc.<br/>
+              500 Howard Street, Suite 300<br/>
+              San Francisco, CA 94105
+            </p>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">✉️ Direct Support</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">
+              support@nexcart.com<br/>
+              Phone: +1 (800) 555-NEXCART
+            </p>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">⏱️ Support Hours</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">
+              Monday – Sunday: 24/7 Round the Clock
+            </p>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="card" style="padding: 2rem;">
+          <h3 style="font-size: 1.2rem; margin-bottom: 1.25rem;">Send Us a Message</h3>
+          <form id="contact-form" onsubmit="event.preventDefault(); alert('Message sent successfully! Our customer support team will reply to your email within 2 hours.'); this.reset();">
+            <div class="form-group">
+              <label class="form-label">Your Name</label>
+              <input type="text" class="form-control" placeholder="Alex Morgan" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Email Address</label>
+              <input type="email" class="form-control" placeholder="alex@example.com" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Subject</label>
+              <input type="text" class="form-control" placeholder="Inquiry about Order / Product" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Message</label>
+              <textarea class="form-control" rows="4" placeholder="How can we assist you today?" required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+          </form>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="site-footer"></footer>
+
+  <script type="module">
+    import { renderSharedNavbar, renderSharedFooter } from "./js/navbar.js";
+    import { db } from "./js/firebase.js";
+    import { collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
+    import { showToast } from "./js/state.js";
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderSharedNavbar();
+      renderSharedFooter();
+
+      const form = document.getElementById("contact-form");
+      if (form) {
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const inputs = form.querySelectorAll("input, textarea");
+          const payload = {
+            name: inputs[0].value.trim(),
+            email: inputs[1].value.trim(),
+            subject: inputs[2].value.trim(),
+            message: inputs[3].value.trim(),
+            createdAt: serverTimestamp(),
+            clientTimestamp: new Date().toISOString()
+          };
+
+          try {
+            await addDoc(collection(db, "contact_messages"), payload);
+            showToast("Message Sent", "Thank you! Our support team will reply within 2 hours.", "success");
+            form.reset();
+          } catch(err) {
+            showToast("Error", err.message, "error");
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Official Invoice - NexCart</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Core Stylesheets -->
+  <link rel="stylesheet" href="Css/style.css">
+  <link rel="stylesheet" href="Css/components.css">
+  <link rel="stylesheet" href="Css/navbar.css">
+  <link rel="stylesheet" href="Css/pages.css">
+
+  <style>
+    @media print {
+      body { background: #fff; color: #000; }
+      .site-header, .site-footer, .no-print { display: none !important; }
+      .invoice-card { border: none !important; box-shadow: none !important; padding: 0 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared Header -->
+  <header class="site-header"></header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container" style="max-width: 800px;">
+      
+      <!-- Top Action Bar -->
+      <div class="no-print" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+        <a href="dashboard.html" class="btn btn-outline btn-sm">← Back to Dashboard</a>
+        <button onclick="window.print()" class="btn btn-primary btn-sm">🖨 Print / Save as PDF</button>
+      </div>
+
+      <!-- Printable Invoice Sheet -->
+      <div id="invoice-sheet" class="card invoice-card" style="padding: 3rem; background: var(--bg-surface);">
+        <!-- Dynamically filled -->
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="site-footer"></footer>
+
+  <script type="module">
+    import { renderSharedNavbar, renderSharedFooter } from "./js/navbar.js";
+    import { db } from "./js/firebase.js";
+    import { doc, getDoc } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
+    import { formatPrice } from "./js/state.js";
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      renderSharedNavbar();
+      renderSharedFooter();
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const orderId = urlParams.get("orderId");
+
+      const sheet = document.getElementById("invoice-sheet");
+      if (!sheet) return;
+
+      let order = null;
+      if (orderId) {
+        try {
+          const snap = await getDoc(doc(db, "orders", orderId));
+          if (snap.exists()) order = snap.data();
+        } catch (e) {
+          console.warn(e);
+        }
+      }
+
+      if (!order) {
+        try {
+          const raw = localStorage.getItem("nexcart_last_order");
+          if (raw) order = JSON.parse(raw);
+        } catch (e) {}
+      }
+
+      if (!order) {
+        sheet.innerHTML = `<div style="text-align: center; padding: 3rem;">No order details found for invoice generation.</div>`;
+        return;
+      }
+
+      const products = order.products || order.items || [];
+
+      sheet.innerHTML = `
+        <!-- Invoice Header -->
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid var(--border); padding-bottom: 2rem; margin-bottom: 2rem;">
+          <div>
+            <img src="assets/logo.svg" alt="NexCart" height="38" style="margin-bottom: 0.75rem;" />
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">
+              NexCart Global Commerce Inc.<br/>
+              500 Howard St, San Francisco, CA<br/>
+              support@nexcart.com
+            </p>
+          </div>
+
+          <div style="text-align: right;">
+            <h1 style="font-size: 1.75rem; color: var(--primary); margin-bottom: 0.25rem;">INVOICE</h1>
+            <div style="font-weight: 700; font-size: 1.05rem;">Order #: ${order.orderId || order.id || 'NEX-ORD'}</div>
+            <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem;">
+              Date: ${order.createdAtClient ? new Date(order.createdAtClient).toLocaleDateString() : new Date().toLocaleDateString()}
+            </div>
+            <div style="margin-top: 0.35rem;">
+              <span class="badge badge-success">Paid (${order.paymentMethod || 'Credit Card'})</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bill To Details -->
+        <div style="margin-bottom: 2rem;">
+          <span style="font-size: 0.8rem; text-transform: uppercase; font-weight: 700; color: var(--text-muted);">Billed To</span>
+          <div style="font-weight: 700; font-size: 1.1rem; margin-top: 0.25rem;">${order.customerName || order.customer?.name || 'Customer'}</div>
+          <div style="font-size: 0.875rem; color: var(--text-muted);">${order.customerEmail || order.customer?.email || ''}</div>
+          <div style="font-size: 0.875rem; color: var(--text-muted);">
+            ${order.customerAddress ? `${order.customerAddress.street || ''}, ${order.customerAddress.city || ''} ${order.customerAddress.state || ''} ${order.customerAddress.zip || ''}` : ''}
+          </div>
+        </div>
+
+        <!-- Items Table -->
+        <table style="width: 100%; border-collapse: collapse; margin-bottom: 2rem;">
+          <thead>
+            <tr style="border-bottom: 1px solid var(--border); text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">
+              <th style="padding: 0.75rem 0;">Item Description</th>
+              <th style="padding: 0.75rem 0; text-align: center;">Qty</th>
+              <th style="padding: 0.75rem 0; text-align: right;">Unit Price</th>
+              <th style="padding: 0.75rem 0; text-align: right;">Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${products.map(p => `
+              <tr style="border-bottom: 1px solid var(--border-subtle); font-size: 0.9rem;">
+                <td style="padding: 1rem 0; font-weight: 600;">${p.name}</td>
+                <td style="padding: 1rem 0; text-align: center;">${p.quantity}</td>
+                <td style="padding: 1rem 0; text-align: right;">${formatPrice(p.price)}</td>
+                <td style="padding: 1rem 0; text-align: right; font-weight: 700;">${formatPrice(p.price * p.quantity)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+
+        <!-- Totals Breakdown -->
+        <div style="display: flex; justify-content: flex-end;">
+          <div style="width: 280px; display: flex; flex-direction: column; gap: 0.6rem;">
+            <div style="display: flex; justify-content: space-between; font-size: 0.9rem;">
+              <span style="color: var(--text-muted);">Subtotal</span>
+              <span style="font-weight: 600;">${formatPrice(order.subtotal)}</span>
+            </div>
+            ${order.discount ? `
+              <div style="display: flex; justify-content: space-between; font-size: 0.9rem; color: var(--success);">
+                <span>Discount</span>
+                <span style="font-weight: 700;">-${formatPrice(order.discount)}</span>
+              </div>
+            ` : ''}
+            <div style="display: flex; justify-content: space-between; font-size: 0.9rem;">
+              <span style="color: var(--text-muted);">Shipping</span>
+              <span>${Number(order.shipping) === 0 ? 'FREE' : formatPrice(order.shipping)}</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 0.9rem;">
+              <span style="color: var(--text-muted);">Tax</span>
+              <span>${formatPrice(order.tax)}</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; border-top: 2px solid var(--border); padding-top: 0.75rem; font-size: 1.25rem; font-weight: 800;">
+              <span>Total</span>
+              <span style="color: var(--primary); font-family: var(--font-heading);">${formatPrice(order.total || order.totalAmount)}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer note -->
+        <div style="margin-top: 3.5rem; text-align: center; border-top: 1px solid var(--border); padding-top: 1.5rem; font-size: 0.8rem; color: var(--text-muted);">
+          Thank you for choosing NexCart! For support or inquiries, email <strong>support@nexcart.com</strong>.
+        </div>
+      `;
+    });
+  </script>
+</body>
+</html>
