@@ -1,0 +1,722 @@
+/* ==========================================================================
+   NexCart - Professional Branded Loading & Skeleton Design System
+   GPU-Accelerated 60 FPS CSS Animations, Glassmorphic Global Loader,
+   Page Transitions, Skeletons, Checkout Engine & Button States.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. GLOBAL FULLSCREEN WEBSITE LOADER
+   -------------------------------------------------------------------------- */
+.nex-global-loader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: var(--bg-main, #F8FAFC);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform, visibility;
+}
+
+[data-theme="dark"] .nex-global-loader-overlay {
+  background: #0B1120;
+}
+
+.nex-global-loader-overlay.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(1.02);
+}
+
+.nex-loader-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 380px;
+  width: 100%;
+  padding: 2.5rem 2rem;
+  border-radius: var(--radius-xl, 20px);
+  background: var(--glass-bg, rgba(255, 255, 255, 0.85));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border, #E2E8F0);
+  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.15), 0 0 35px rgba(37, 99, 235, 0.12);
+  transform: translateY(0);
+  animation: cardFloat 3s ease-in-out infinite alternate;
+}
+
+[data-theme="dark"] .nex-loader-card {
+  background: rgba(15, 23, 42, 0.75);
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 40px rgba(37, 99, 235, 0.2);
+}
+
+@keyframes cardFloat {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-6px); }
+}
+
+/* NexCart Animated Logo Emblem */
+.nex-loader-logo-wrap {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.nex-loader-pulse-ring {
+  position: absolute;
+  inset: -8px;
+  border-radius: 28px;
+  border: 2px solid var(--primary, #2563EB);
+  opacity: 0.4;
+  animation: ringPulse 2s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+}
+
+.nex-loader-pulse-ring:nth-child(2) {
+  animation-delay: 0.6s;
+  border-color: var(--secondary, #0EA5E9);
+}
+
+@keyframes ringPulse {
+  0% { transform: scale(0.85); opacity: 0.8; }
+  50% { transform: scale(1.15); opacity: 0.2; }
+  100% { transform: scale(1.3); opacity: 0; }
+}
+
+.nex-loader-brand-box {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #2563EB 0%, #0EA5E9 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.5);
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.nex-loader-brand-box::after {
+  content: '';
+  position: absolute;
+  inset: -100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: rotate(35deg);
+  animation: shineSweep 2.2s infinite ease-in-out;
+}
+
+@keyframes shineSweep {
+  0% { transform: translateX(-100%) rotate(35deg); }
+  100% { transform: translateX(200%) rotate(35deg); }
+}
+
+.nex-loader-brand-box svg {
+  width: 42px;
+  height: 42px;
+  animation: logoBreath 2s ease-in-out infinite alternate;
+}
+
+@keyframes logoBreath {
+  0% { transform: scale(0.95); }
+  100% { transform: scale(1.05); }
+}
+
+/* Brand Text Title */
+.nex-loader-title {
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-main, #0F172A);
+  margin-bottom: 0.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.nex-loader-title span {
+  color: var(--primary, #2563EB);
+}
+
+.nex-loader-tagline {
+  font-size: 0.825rem;
+  font-weight: 500;
+  color: var(--text-muted, #64748B);
+  margin-bottom: 1.5rem;
+}
+
+/* High-Tech Progress Bar */
+.nex-loader-progress-track {
+  width: 100%;
+  height: 6px;
+  background: var(--bg-surface-secondary, #F1F5F9);
+  border-radius: 999px;
+  overflow: hidden;
+  position: relative;
+  margin-bottom: 0.75rem;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="dark"] .nex-loader-progress-track {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.nex-loader-progress-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2563EB 0%, #0EA5E9 50%, #F59E0B 100%);
+  background-size: 200% 100%;
+  transition: width 0.25s ease-out;
+  animation: gradientShift 2s linear infinite;
+  box-shadow: 0 0 12px rgba(37, 99, 235, 0.6);
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+.nex-loader-status-row {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  font-size: 0.775rem;
+  font-weight: 600;
+  color: var(--text-muted, #64748B);
+}
+
+.nex-loader-status-msg {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.nex-loader-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary, #2563EB);
+  animation: dotPulse 1.2s infinite ease-in-out;
+}
+
+@keyframes dotPulse {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+
+/* --------------------------------------------------------------------------
+   2. PAGE TRANSITION AMBIENT TOP BAR & CROSS-FADE
+   -------------------------------------------------------------------------- */
+#nex-page-transition-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 999998;
+  background: linear-gradient(90deg, #2563EB, #0EA5E9, #F59E0B, #10B981);
+  background-size: 300% 100%;
+  transform: translateX(-100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.3s ease, opacity 0.2s ease;
+}
+
+#nex-page-transition-bar.running {
+  opacity: 1;
+  transform: translateX(-20%);
+  animation: transitionBarShimmer 1.5s infinite linear;
+}
+
+#nex-page-transition-bar.finishing {
+  transform: translateX(0%);
+  opacity: 0;
+  transition: transform 0.2s ease, opacity 0.3s ease 0.1s;
+}
+
+@keyframes transitionBarShimmer {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 300% 0%; }
+}
+
+
+/* --------------------------------------------------------------------------
+   3. MODERN 60 FPS SKELETON SHIMMER SYSTEM
+   -------------------------------------------------------------------------- */
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-surface-secondary, #F1F5F9);
+  border-radius: var(--radius-sm, 6px);
+}
+
+[data-theme="dark"] .skeleton-shimmer {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.skeleton-shimmer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.5) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: shimmerSweep 1.6s infinite ease-in-out;
+  will-change: transform;
+}
+
+[data-theme="dark"] .skeleton-shimmer::after {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+@keyframes shimmerSweep {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Pre-styled Skeleton Product Card */
+.skeleton-product-card {
+  background: var(--bg-surface, #FFFFFF);
+  border: 1px solid var(--border, #E2E8F0);
+  border-radius: var(--radius-lg, 14px);
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-xs, 0 1px 2px 0 rgba(15, 23, 42, 0.05));
+}
+
+.skeleton-product-card .sk-img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 0;
+}
+
+.skeleton-product-card .sk-body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex: 1;
+}
+
+.skeleton-product-card .sk-pill {
+  width: 35%;
+  height: 14px;
+  border-radius: 4px;
+}
+
+.skeleton-product-card .sk-title {
+  width: 90%;
+  height: 20px;
+  border-radius: 4px;
+}
+
+.skeleton-product-card .sk-stars {
+  width: 50%;
+  height: 14px;
+  border-radius: 4px;
+}
+
+.skeleton-product-card .sk-price {
+  width: 40%;
+  height: 24px;
+  border-radius: 4px;
+}
+
+.skeleton-product-card .sk-button {
+  width: 100%;
+  height: 38px;
+  border-radius: var(--radius-md, 10px);
+  margin-top: auto;
+}
+
+/* Skeleton Admin KPI Card */
+.skeleton-kpi-card {
+  background: var(--bg-surface, #FFFFFF);
+  border: 1px solid var(--border, #E2E8F0);
+  border-radius: var(--radius-lg, 14px);
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.skeleton-kpi-card .sk-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md, 10px);
+  flex-shrink: 0;
+}
+
+.skeleton-kpi-card .sk-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.skeleton-kpi-card .sk-val {
+  width: 60%;
+  height: 28px;
+}
+
+.skeleton-kpi-card .sk-lbl {
+  width: 45%;
+  height: 14px;
+}
+
+/* Skeleton Table Rows */
+.skeleton-table-cell {
+  height: 18px;
+  margin: 0.4rem 0;
+}
+
+
+/* --------------------------------------------------------------------------
+   4. CHECKOUT ORDER PROCESSING MODAL & ANIMATED ICONS
+   -------------------------------------------------------------------------- */
+.nex-order-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  background: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nex-order-modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.nex-order-modal {
+  background: var(--bg-surface, #FFFFFF);
+  border: 1px solid var(--border, #E2E8F0);
+  border-radius: var(--radius-xl, 20px);
+  max-width: 440px;
+  width: 100%;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
+  transform: scale(0.92);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.nex-order-modal-overlay.active .nex-order-modal {
+  transform: scale(1);
+}
+
+/* Animated SVG Icons (Processing Spinner, Checkmark & Error) */
+.nex-order-icon-wrap {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 1.5rem;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nex-spinner-svg {
+  width: 76px;
+  height: 76px;
+  animation: spinnerRotate 1.4s linear infinite;
+  transform-origin: center center;
+}
+
+.nex-spinner-circle {
+  stroke: var(--primary, #2563EB);
+  stroke-dasharray: 180, 200;
+  stroke-dashoffset: 0;
+  stroke-linecap: round;
+  animation: spinnerDash 1.4s ease-in-out infinite;
+}
+
+@keyframes spinnerRotate {
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes spinnerDash {
+  0% { stroke-dasharray: 1, 200; stroke-dashoffset: 0; }
+  50% { stroke-dasharray: 100, 200; stroke-dashoffset: -40px; }
+  100% { stroke-dasharray: 100, 200; stroke-dashoffset: -125px; }
+}
+
+.nex-success-checkmark {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: block;
+  stroke-width: 3;
+  stroke: #10B981;
+  stroke-miterlimit: 10;
+  box-shadow: inset 0px 0px 0px #10B981;
+  animation: checkFill 0.4s ease-in-out 0.4s forwards, checkScale 0.3s ease-in-out 0.9s both;
+}
+
+.nex-checkmark-circle {
+  stroke-dasharray: 166;
+  stroke-dashoffset: 166;
+  stroke-width: 3;
+  stroke-miterlimit: 10;
+  stroke: #10B981;
+  fill: none;
+  animation: checkStroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+}
+
+.nex-checkmark-check {
+  transform-origin: 50% 50%;
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: checkStroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.6s forwards;
+}
+
+@keyframes checkStroke {
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes checkScale {
+  0%, 100% { transform: none; }
+  50% { transform: scale3d(1.1, 1.1, 1); }
+}
+
+@keyframes checkFill {
+  100% { box-shadow: inset 0px 0px 0px 45px rgba(16, 185, 129, 0.12); }
+}
+
+/* Step Progression List */
+.nex-step-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin: 1.5rem 0;
+  text-align: left;
+  background: var(--bg-surface-secondary, #F1F5F9);
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-md, 10px);
+}
+
+[data-theme="dark"] .nex-step-list {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.nex-step-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--text-muted, #64748B);
+  font-weight: 500;
+  transition: all 0.25s ease;
+}
+
+.nex-step-item.active {
+  color: var(--text-main, #0F172A);
+  font-weight: 700;
+}
+
+.nex-step-item.completed {
+  color: var(--success, #10B981);
+  font-weight: 600;
+}
+
+.nex-step-bullet {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--border, #E2E8F0);
+  font-size: 0.65rem;
+  color: var(--text-muted, #64748B);
+  flex-shrink: 0;
+}
+
+.nex-step-item.active .nex-step-bullet {
+  background: var(--primary, #2563EB);
+  color: white;
+  box-shadow: 0 0 8px rgba(37, 99, 235, 0.5);
+  animation: dotPulse 1.2s infinite;
+}
+
+.nex-step-item.completed .nex-step-bullet {
+  background: var(--success, #10B981);
+  color: white;
+}
+
+
+/* --------------------------------------------------------------------------
+   5. BUTTON LOADING STATES & SPINNERS
+   -------------------------------------------------------------------------- */
+.btn {
+  position: relative;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn.btn-loading {
+  pointer-events: none !important;
+  opacity: 0.85;
+  cursor: not-allowed !important;
+}
+
+.btn-spinner-icon {
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: btnSpinnerRotate 0.65s linear infinite;
+  vertical-align: -0.15em;
+  margin-right: 0.5rem;
+  flex-shrink: 0;
+}
+
+@keyframes btnSpinnerRotate {
+  100% { transform: rotate(360deg); }
+}
+
+
+/* --------------------------------------------------------------------------
+   6. LAZY IMAGE SHIMMER & SMOOTH REVEAL
+   -------------------------------------------------------------------------- */
+.nex-img-lazy-wrap {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-surface-secondary, #F1F5F9);
+}
+
+[data-theme="dark"] .nex-img-lazy-wrap {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.nex-img-lazy-wrap img {
+  opacity: 0;
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nex-img-lazy-wrap.loaded img {
+  opacity: 1;
+}
+
+.nex-img-lazy-wrap.loaded::before {
+  display: none;
+}
+
+.nex-img-lazy-wrap:not(.loaded)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.4) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: shimmerSweep 1.6s infinite ease-in-out;
+  z-index: 1;
+  pointer-events: none;
+}
+
+[data-theme="dark"] .nex-img-lazy-wrap:not(.loaded)::before {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.06) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+
+/* --------------------------------------------------------------------------
+   7. PROFESSIONAL ERROR FALLBACK STATES
+   -------------------------------------------------------------------------- */
+.nex-error-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 3.5rem 1.5rem;
+  background: var(--bg-surface, #FFFFFF);
+  border: 1px solid var(--border, #E2E8F0);
+  border-radius: var(--radius-xl, 20px);
+  box-shadow: var(--shadow-sm, 0 1px 3px rgba(15, 23, 42, 0.08));
+  max-width: 520px;
+  margin: 2rem auto;
+}
+
+.nex-error-icon-box {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--danger-light, #FEF2F2);
+  color: var(--danger, #EF4444);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.15);
+}
+
+.nex-error-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-main, #0F172A);
+  margin-bottom: 0.5rem;
+}
+
+.nex-error-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted, #64748B);
+  margin-bottom: 1.5rem;
+  max-width: 400px;
+  line-height: 1.5;
+}
+
+.nex-error-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}

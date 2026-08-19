@@ -47,6 +47,7 @@
     import { renderSharedNavbar, renderSharedFooter } from "./js/navbar.js";
     import { getWishlist, addToCart, toggleWishlist, formatPrice } from "./js/state.js";
     import { createProductCardHtml, setupProductCardInteractions } from "./js/home.js";
+    import { initLazyImageLoader } from "./js/loader.js";
 
     document.addEventListener('DOMContentLoaded', () => {
       renderSharedNavbar();
@@ -76,6 +77,7 @@
       }
 
       container.innerHTML = wishlist.map(p => createProductCardHtml(p)).join('');
+      initLazyImageLoader(container);
       setupProductCardInteractions(container, wishlist);
     }
   </script>

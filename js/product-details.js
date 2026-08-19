@@ -6,6 +6,7 @@ import { trackRecentlyViewedProduct } from "./wishlist-service.js";
 import { getCurrentUserProfile } from "./auth.js";
 import { addToCart, toggleWishlist, isInWishlist, formatPrice, showToast } from "./state.js";
 import { createProductCardHtml, setupProductCardInteractions } from "./home.js";
+import { createProductDetailsSkeletonHtml, createProductSkeletonHtml, createErrorStateHtml, setButtonLoading, initLazyImageLoader } from "./loader.js";
 
 let currentProduct = null;
 let currentQuantity = 1;
@@ -21,6 +22,12 @@ document.addEventListener("DOMContentLoaded", async () => {
   if (!productId) {
     window.location.href = "products.html";
     return;
+  }
+
+  // Display High-Fidelity Product Details Skeleton
+  const detailsContainer = document.getElementById("product-details-container");
+  if (detailsContainer) {
+    detailsContainer.innerHTML = createProductDetailsSkeletonHtml();
   }
 
   currentUser = await getCurrentUserProfile();
@@ -173,7 +180,12 @@ function renderProductView(p) {
   // Add to Cart
   const addCartBtn = document.getElementById("detail-add-cart-btn");
   if (addCartBtn) {
-    addCartBtn.addEventListener("click", () => addToCart(p, currentQuantity));
+    addCartBtn.addEventListener("click", async () => {
+      setButtonLoading(addCartBtn, true, "Adding...");
+      await new Promise(r => setTimeout(r, 400));
+      addToCart(p, currentQuantity);
+      setButtonLoading(addCartBtn, false);
+    });
   }
 
   // Wishlist
@@ -255,10 +267,9 @@ async function loadProductReviewsSection(productId) {
           e.preventDefault();
           const ratingVal = Number(document.getElementById("review-rating-select").value);
           const commentVal = document.getElementById("review-comment-input").value.trim();
-
           const postBtn = document.getElementById("post-review-btn");
-          postBtn.disabled = true;
 
+          if (postBtn) setButtonLoading(postBtn, true, "Posting...");
           try {
             await addProductReview({
               productId: productId,
@@ -269,9 +280,9 @@ async function loadProductReviewsSection(productId) {
             });
             await loadProductReviewsSection(productId);
           } catch (err) {
-            console.error(err);
+            console.error("Review posting error:", err);
           } finally {
-            postBtn.disabled = false;
+            if (postBtn) setButtonLoading(postBtn, false);
           }
         });
       }

@@ -3,6 +3,7 @@ import { initTheme, toggleTheme, getCartSummary, getWishlist } from "./state.js"
 import { getCurrentUserProfile, logoutUser } from "./auth.js";
 import { searchProducts } from "./products-service.js";
 import { getCurrentLanguage, setLanguage, t } from "./i18n.js";
+import { initGlobalLoader, initPageTransitions, initLazyImageLoader } from "./loader.js";
 
 // Register Service Worker for PWA
 if ("serviceWorker" in navigator) {
@@ -17,6 +18,9 @@ if ("serviceWorker" in navigator) {
 
 export function renderSharedNavbar() {
   initTheme();
+  initGlobalLoader();
+  initPageTransitions();
+  initLazyImageLoader();
 
   const header = document.querySelector('header.site-header');
   if (!header) return;

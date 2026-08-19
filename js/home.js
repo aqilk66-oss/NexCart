@@ -3,6 +3,7 @@ import { renderSharedNavbar, renderSharedFooter } from "./navbar.js";
 import { getAllProducts } from "./products-service.js";
 import { CATEGORIES_METADATA } from "./seed-data.js";
 import { addToCart, toggleWishlist, isInWishlist, formatPrice } from "./state.js";
+import { createProductSkeletonHtml, createErrorStateHtml, setButtonLoading, initLazyImageLoader } from "./loader.js";
 
 document.addEventListener('DOMContentLoaded', async () => {
   renderSharedNavbar();
@@ -33,15 +34,8 @@ async function loadFeaturedProducts() {
   const container = document.getElementById('home-featured-grid');
   if (!container) return;
 
-  // Show Skeletons
-  container.innerHTML = Array(4).fill(0).map(() => `
-    <div class="card" style="height: 380px; display: flex; flex-direction: column; gap: 1rem;">
-      <div class="skeleton" style="height: 200px; width: 100%;"></div>
-      <div class="skeleton" style="height: 20px; width: 40%;"></div>
-      <div class="skeleton" style="height: 24px; width: 85%;"></div>
-      <div class="skeleton" style="height: 30px; width: 50%; margin-top: auto;"></div>
-    </div>
-  `).join('');
+  // Show High-Fidelity 60 FPS Skeletons
+  container.innerHTML = createProductSkeletonHtml(4);
 
   try {
     const products = await getAllProducts();
@@ -53,12 +47,22 @@ async function loadFeaturedProducts() {
     }
 
     container.innerHTML = featured.map(prod => createProductCardHtml(prod)).join('');
+    initLazyImageLoader(container);
 
     // Attach Event Listeners for Add to Cart and Wishlist
     setupProductCardInteractions(container, featured);
   } catch (error) {
     console.error("Error rendering featured products:", error);
-    container.innerHTML = `<div class="text-center" style="grid-column: 1/-1; color: var(--danger);">Failed to load products. Please check connection.</div>`;
+    container.innerHTML = `
+      <div style="grid-column: 1/-1;">
+        ${createErrorStateHtml({
+          title: "Unable to Load Featured Products",
+          message: "We encountered a network issue loading the products from Firestore.",
+          retryButtonText: "Reload Products",
+          retryAction: "window.location.reload()"
+        })}
+      </div>
+    `;
   }
 }
 
@@ -116,14 +120,17 @@ export function createProductCardHtml(p) {
 
 // Interaction bindings
 export function setupProductCardInteractions(container, productList) {
-  // Add to cart buttons
+  // Add to cart buttons with dynamic loading feedback
   container.querySelectorAll('.btn-add-cart').forEach(btn => {
-    btn.addEventListener('click', (e) => {
+    btn.addEventListener('click', async (e) => {
       e.preventDefault();
       const id = btn.getAttribute('data-cart-id');
       const prod = productList.find(p => p.id === id);
       if (prod) {
+        setButtonLoading(btn, true, 'Adding...');
+        await new Promise(r => setTimeout(r, 350));
         addToCart(prod, 1);
+        setButtonLoading(btn, false);
       }
     });
   });

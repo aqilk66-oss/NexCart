@@ -2,6 +2,7 @@
 import { renderSharedNavbar, renderSharedFooter } from "./navbar.js";
 import { getAllProducts, searchProducts } from "./products-service.js";
 import { createProductCardHtml, setupProductCardInteractions } from "./home.js";
+import { createProductSkeletonHtml, createErrorStateHtml, initLazyImageLoader } from "./loader.js";
 
 let allProductsCache = [];
 let filteredProducts = [];
@@ -35,24 +36,32 @@ async function loadCatalog() {
   const container = document.getElementById("catalog-products-grid");
   if (!container) return;
 
-  container.innerHTML = Array(6).fill(0).map(() => `
-    <div class="card" style="height: 380px; display: flex; flex-direction: column; gap: 1rem;">
-      <div class="skeleton" style="height: 200px; width: 100%;"></div>
-      <div class="skeleton" style="height: 20px; width: 40%;"></div>
-      <div class="skeleton" style="height: 24px; width: 85%;"></div>
-      <div class="skeleton" style="height: 30px; width: 50%; margin-top: auto;"></div>
-    </div>
-  `).join('');
+  // Render 6 High-Fidelity Skeletons
+  container.innerHTML = createProductSkeletonHtml(6);
 
-  allProductsCache = await getAllProducts();
+  try {
+    allProductsCache = await getAllProducts();
 
-  if (searchQuery) {
-    const titleEl = document.getElementById("catalog-page-title");
-    if (titleEl) titleEl.textContent = `Search Results for "${searchQuery}"`;
+    if (searchQuery) {
+      const titleEl = document.getElementById("catalog-page-title");
+      if (titleEl) titleEl.textContent = `Search Results for "${searchQuery}"`;
+    }
+
+    highlightCategoryFilter(currentCategory);
+    applyFiltersAndSort();
+  } catch (error) {
+    console.error("Error loading catalog:", error);
+    container.innerHTML = `
+      <div style="grid-column: 1/-1;">
+        ${createErrorStateHtml({
+          title: "Catalog Unavailable",
+          message: "Failed to connect to the store catalog database. Please retry.",
+          retryButtonText: "Reload Catalog",
+          retryAction: "window.location.reload()"
+        })}
+      </div>
+    `;
   }
-
-  highlightCategoryFilter(currentCategory);
-  applyFiltersAndSort();
 }
 
 function populateBrandFilters() {
@@ -166,8 +175,9 @@ function applyFiltersAndSort() {
     return;
   }
 
-  container.innerHTML = list.map(prod => createProductCardHtml(prod)).join('');
-  setupProductCardInteractions(container, list);
+  container.innerHTML = filteredProducts.map(p => createProductCardHtml(p)).join("");
+  initLazyImageLoader(container);
+  setupProductCardInteractions(container, filteredProducts);
 }
 
 function highlightCategoryFilter(cat) {

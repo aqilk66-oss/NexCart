@@ -4,6 +4,7 @@ import { getCartSummary, formatPrice } from "./state.js";
 import { getCurrentUserProfile } from "./auth.js";
 import { placeOrder } from "./orders-service.js";
 import { reduceInventoryStock } from "./inventory-service.js";
+import { showOrderProcessingModal, setButtonLoading } from "./loader.js";
 
 document.addEventListener('DOMContentLoaded', async () => {
   renderSharedNavbar();
@@ -94,11 +95,15 @@ function setupCheckoutForm(summary) {
     e.preventDefault();
 
     const submitBtn = document.getElementById('place-order-btn');
-    submitBtn.disabled = true;
-    submitBtn.innerHTML = `
-      <svg class="animate-spin" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><circle cx="12" cy="12" r="10" stroke-width="4" stroke="currentColor" opacity="0.25"></circle><path fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path></svg>
-      Securing & Saving to Firestore...
-    `;
+    if (submitBtn) setButtonLoading(submitBtn, true, 'Securing Transaction...');
+
+    // Launch Professional Multi-Step Checkout Modal
+    const orderModal = showOrderProcessingModal([
+      'Validating order & shipping info...',
+      'Securing payment transaction...',
+      'Reserving inventory & deducting stock...',
+      'Finalizing invoice & dispatching order...'
+    ]);
 
     const profile = await getCurrentUserProfile();
     const customerName = document.getElementById('cust-name').value.trim();
@@ -137,18 +142,39 @@ function setupCheckoutForm(summary) {
     };
 
     try {
+      // Step 1 -> 2
+      await new Promise(r => setTimeout(r, 450));
+      orderModal.advanceStep(1);
+
+      // Place order in Firestore
       const res = await placeOrder(orderPayload);
-      if (res.success) {
-        // Automatically deduct inventory stock in Firestore
+      
+      // Step 2 -> 3
+      await new Promise(r => setTimeout(r, 400));
+      orderModal.advanceStep(2);
+
+      if (res && res.success) {
+        // Step 3 -> 4 Deduct Stock
         await reduceInventoryStock(summary.cart);
+        orderModal.advanceStep(3);
+
+        // Success state
+        await new Promise(r => setTimeout(r, 400));
+        orderModal.showSuccess('Order Placed Successfully!', 'Transferring you to your official receipt...');
 
         setTimeout(() => {
           window.location.href = `order-success.html?orderId=${res.orderId}`;
-        }, 500);
+        }, 1200);
+      } else {
+        throw new Error(res?.error || 'Unable to place order.');
       }
     } catch (error) {
-      submitBtn.disabled = false;
-      submitBtn.innerHTML = 'Confirm & Place Order';
+      console.error('Checkout processing error:', error);
+      orderModal.showError(error.message || 'Payment or order storage failed.', () => {
+        orderModal.close();
+        if (submitBtn) setButtonLoading(submitBtn, false);
+      });
+      if (submitBtn) setButtonLoading(submitBtn, false);
     }
   });
 }

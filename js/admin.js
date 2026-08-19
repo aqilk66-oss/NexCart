@@ -10,6 +10,7 @@ import { renderRevenueChart, renderCategoryChart } from "./charts.js";
 import { formatPrice, showToast } from "./state.js";
 import { db } from "./firebase.js";
 import { collection, getDocs, doc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
+import { createAdminKpiSkeletonHtml, createAdminTableSkeleton, createAdminChartSkeleton, setButtonLoading, initLazyImageLoader } from "./loader.js";
 
 // Global data stores
 let currentAdmin = null;
@@ -52,6 +53,21 @@ document.addEventListener("DOMContentLoaded", async () => {
  * Load live data from Firestore collections
  */
 async function loadAllAdminData() {
+  // Render animated Skeletons across all dashboard panels
+  const prodTbody = document.getElementById("admin-products-tbody");
+  const ordTbody = document.getElementById("admin-orders-tbody");
+  const userTbody = document.getElementById("admin-users-tbody");
+  const auditTbody = document.getElementById("admin-audit-tbody");
+  const revChart = document.getElementById("revenue-chart-canvas");
+  const catChart = document.getElementById("category-chart-canvas");
+
+  if (prodTbody) prodTbody.innerHTML = createAdminTableSkeleton(5, 7);
+  if (ordTbody) ordTbody.innerHTML = createAdminTableSkeleton(5, 6);
+  if (userTbody) userTbody.innerHTML = createAdminTableSkeleton(4, 5);
+  if (auditTbody) auditTbody.innerHTML = createAdminTableSkeleton(5, 4);
+  if (revChart) revChart.innerHTML = createAdminChartSkeleton();
+  if (catChart) catChart.innerHTML = createAdminChartSkeleton();
+
   try {
     const [prods, cats, orders, users, logs] = await Promise.all([
       getAllProducts(),
@@ -244,6 +260,7 @@ function setupProductModalEvents() {
       };
 
       try {
+        setButtonLoading(submitBtn, true, "Saving Product...");
         if (editingProductId) {
           await updateProduct(editingProductId, payload);
           await logAdminAction("PRODUCT_UPDATED", `Updated product "${payload.name}"`, currentAdmin);
@@ -262,8 +279,7 @@ function setupProductModalEvents() {
       } catch (err) {
         console.error(err);
       } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Save Product to Firestore";
+        setButtonLoading(submitBtn, false);
       }
     });
   }
@@ -384,6 +400,7 @@ function setupCategoryModalEvents() {
       };
 
       try {
+        setButtonLoading(submitBtn, true, "Saving Category...");
         if (editingCategoryId) {
           await updateCategory(editingCategoryId, payload);
           const idx = categoriesList.findIndex(c => c.id === editingCategoryId);
@@ -397,7 +414,7 @@ function setupCategoryModalEvents() {
       } catch (err) {
         console.error(err);
       } finally {
-        submitBtn.disabled = false;
+        setButtonLoading(submitBtn, false);
       }
     });
   }

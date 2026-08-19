@@ -9,6 +9,7 @@ import {
   formatPrice, 
   clearCart 
 } from "./state.js";
+import { initLazyImageLoader, setButtonLoading } from "./loader.js";
 
 document.addEventListener('DOMContentLoaded', () => {
   renderSharedNavbar();
@@ -210,10 +211,14 @@ function attachCartInteractions(summary) {
   // Coupon Form
   const couponForm = document.getElementById('coupon-form');
   if (couponForm) {
-    couponForm.addEventListener('submit', (e) => {
+    couponForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const code = document.getElementById('coupon-input').value;
+      const applyBtn = couponForm.querySelector('button[type="submit"]');
+      if (applyBtn) setButtonLoading(applyBtn, true, 'Checking...');
+      await new Promise(r => setTimeout(r, 350));
       applyCoupon(code);
+      if (applyBtn) setButtonLoading(applyBtn, false);
     });
   }
 

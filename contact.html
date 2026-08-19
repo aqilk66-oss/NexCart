@@ -100,12 +100,15 @@
     import { db } from "./js/firebase.js";
     import { collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
     import { showToast } from "./js/state.js";
+    import { setButtonLoading } from "./js/loader.js";
 
     document.addEventListener('DOMContentLoaded', () => {
       renderSharedNavbar();
       renderSharedFooter();
 
       const form = document.getElementById("contact-form");
+      const submitBtn = form?.querySelector("button[type='submit']");
+
       if (form) {
         form.addEventListener("submit", async (e) => {
           e.preventDefault();
@@ -119,12 +122,16 @@
             clientTimestamp: new Date().toISOString()
           };
 
+          if (submitBtn) setButtonLoading(submitBtn, true, "Sending Message...");
+
           try {
             await addDoc(collection(db, "contact_messages"), payload);
             showToast("Message Sent", "Thank you! Our support team will reply within 2 hours.", "success");
             form.reset();
           } catch(err) {
             showToast("Error", err.message, "error");
+          } finally {
+            if (submitBtn) setButtonLoading(submitBtn, false);
           }
         });
       }

@@ -3,6 +3,7 @@ import { renderSharedNavbar, renderSharedFooter } from "./navbar.js";
 import { requireAuth, updateUserProfile, uploadAvatar, logoutUser } from "./auth.js";
 import { getUserOrders } from "./orders-service.js";
 import { formatPrice } from "./state.js";
+import { createDashboardOrderSkeletonHtml, setButtonLoading } from "./loader.js";
 
 let currentProfile = null;
 
@@ -43,12 +44,7 @@ async function loadUserOrders(uid) {
   const container = document.getElementById('dash-orders-container');
   if (!container) return;
 
-  container.innerHTML = `
-    <div style="padding: 2.5rem; text-align: center; color: var(--text-muted);">
-      <div class="skeleton" style="height: 30px; width: 60%; margin: 0 auto 1rem;"></div>
-      <div class="skeleton" style="height: 120px; width: 100%;"></div>
-    </div>
-  `;
+  container.innerHTML = createDashboardOrderSkeletonHtml(3);
 
   try {
     const orders = await getUserOrders(uid);
@@ -139,17 +135,15 @@ function setupProfileForm(profile) {
     const newPhone = phoneInput ? phoneInput.value.trim() : '';
 
     const saveBtn = document.getElementById('save-profile-btn');
-    saveBtn.disabled = true;
-    saveBtn.textContent = 'Saving...';
+    if (saveBtn) setButtonLoading(saveBtn, true, 'Saving Profile...');
 
     try {
       await updateUserProfile({ fullName: newName, name: newName, phone: newPhone });
-      saveBtn.disabled = false;
-      saveBtn.textContent = 'Save Changes';
       document.getElementById('dash-user-name').textContent = newName;
     } catch(err) {
-      saveBtn.disabled = false;
-      saveBtn.textContent = 'Save Changes';
+      console.error(err);
+    } finally {
+      if (saveBtn) setButtonLoading(saveBtn, false);
     }
   });
 }

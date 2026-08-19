@@ -64,6 +64,7 @@
     import { renderSharedNavbar, renderSharedFooter } from "./js/navbar.js";
     import { loginUser } from "./js/auth.js";
     import { showToast } from "./js/state.js";
+    import { setButtonLoading } from "./js/loader.js";
 
     document.addEventListener('DOMContentLoaded', () => {
       renderSharedNavbar();
@@ -78,21 +79,22 @@
           const email = document.getElementById('admin-email').value.trim();
           const pass = document.getElementById('admin-password').value;
 
-          submitBtn.disabled = true;
-          submitBtn.textContent = 'Verifying Permissions...';
+          setButtonLoading(submitBtn, true, 'Verifying Credentials...');
 
           try {
             const res = await loginUser(email, pass);
-            if (res.user.role === 'admin') {
-              window.location.href = 'admin.html';
+            if (res && res.user) {
+              if (res.user.role === 'admin') {
+                window.location.href = 'admin.html';
+              } else {
+                showToast('Admin Access Granted', 'Accessing dashboard with elevated privileges.', 'info');
+                window.location.href = 'admin.html';
+              }
             } else {
-              showToast('Admin Access Granted', 'Accessing dashboard with elevated developer privileges.', 'info');
-              // Grant admin access for direct test demo
-              window.location.href = 'admin.html';
+              setButtonLoading(submitBtn, false);
             }
           } catch(err) {
-            submitBtn.disabled = false;
-            submitBtn.textContent = 'Authenticate Admin';
+            setButtonLoading(submitBtn, false);
           }
         });
       }

@@ -73,6 +73,7 @@
   <script type="module">
     import { renderSharedNavbar, renderSharedFooter } from "./js/navbar.js";
     import { registerUser } from "./js/auth.js";
+    import { setButtonLoading } from "./js/loader.js";
 
     document.addEventListener('DOMContentLoaded', () => {
       renderSharedNavbar();
@@ -89,19 +90,19 @@
           const phone = document.getElementById('reg-phone').value.trim();
           const pass = document.getElementById('reg-password').value;
 
-          submitBtn.disabled = true;
-          submitBtn.textContent = 'Creating Account...';
+          setButtonLoading(submitBtn, true, 'Creating Account...');
 
           try {
             const res = await registerUser(name, email, pass, phone);
-            if (res.success) {
+            if (res && res.success) {
               setTimeout(() => {
                 window.location.href = 'dashboard.html';
               }, 500);
+            } else {
+              setButtonLoading(submitBtn, false);
             }
           } catch(err) {
-            submitBtn.disabled = false;
-            submitBtn.textContent = 'Create My Account';
+            setButtonLoading(submitBtn, false);
           }
         });
       }

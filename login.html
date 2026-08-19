@@ -66,6 +66,7 @@
   <script type="module">
     import { renderSharedNavbar, renderSharedFooter } from "./js/navbar.js";
     import { loginUser } from "./js/auth.js";
+    import { setButtonLoading } from "./js/loader.js";
 
     document.addEventListener('DOMContentLoaded', () => {
       renderSharedNavbar();
@@ -80,27 +81,27 @@
           const email = document.getElementById('login-email').value;
           const pass = document.getElementById('login-password').value;
 
-          submitBtn.disabled = true;
-          submitBtn.textContent = 'Signing in...';
+          setButtonLoading(submitBtn, true, 'Signing In...');
 
           try {
             const res = await loginUser(email, pass);
-            if (res.success) {
+            if (res && res.success) {
               const urlParams = new URLSearchParams(window.location.search);
               const redirect = urlParams.get('redirect');
               setTimeout(() => {
                 if (redirect) {
                   window.location.href = decodeURIComponent(redirect);
-                } else if (res.user.role === 'admin') {
+                } else if (res.user && res.user.role === 'admin') {
                   window.location.href = 'admin.html';
                 } else {
                   window.location.href = 'dashboard.html';
                 }
               }, 400);
+            } else {
+              setButtonLoading(submitBtn, false);
             }
           } catch(err) {
-            submitBtn.disabled = false;
-            submitBtn.textContent = 'Sign In to Account';
+            setButtonLoading(submitBtn, false);
           }
         });
       }
